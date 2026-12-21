@@ -153,7 +153,7 @@ def read_payload():
 
 
 def read_hook_event(argv):
-    """The hook event name from the payload, or from ``--hook-event NAME`` for hosts that omit it."""
+    """The hook event name from the payload, or ``--hook-event NAME`` when the host omits it."""
     if "--hook-event" in argv:
         index = argv.index("--hook-event") + 1
         return argv[index] if index < len(argv) else None

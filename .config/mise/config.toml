@@ -1,5 +1,12 @@
+[tools]
+# Python and uv for ETHOS's behavior proof and the native checks.
+python = "3.14.11"
+uv = "0.14.0"
+
 [settings]
 locked = true
+lockfile_platforms = ["macos-arm64"]
+locked_verify_provenance = true
 
 [tasks.bootstrap]
 description = "Install the locked tools"

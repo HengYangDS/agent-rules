@@ -1,16 +1,14 @@
-"""hermes-shared-guidance.py against a throwaway HOME: its four modes, the once-per-conversation rule and its refusals.
+"""hermes-shared-guidance.py against a throwaway HOME: its modes, repetition rule and refusals."""
 
-Run from the repository root: python3 -I -m unittest discover -s rules
-"""
-
+import importlib.util
 import json
 import os
 import pathlib
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 SCRIPT = pathlib.Path(__file__).resolve().with_name("hermes-shared-guidance.py")
 
@@ -78,11 +76,21 @@ class Guidance(unittest.TestCase):
         self.assertEqual(self.run_hook("--plain").returncode, 1)
 
     def test_an_import_outside_home_is_refused(self):
-        self.body.write_text(
-            f"Shared rules.\n@{pathlib.Path(tempfile.gettempdir()) / 'elsewhere.md'}\n"
-        )
+        outside = pathlib.Path(tempfile.gettempdir()) / "elsewhere.md"
+        self.body.write_text(f"Shared rules.\n@{outside}\n")
         refused = self.run_hook()
         self.assertEqual((refused.returncode, refused.stdout), (1, ""))
+
+    def test_the_module_reads_its_imports_in_process(self):
+        spec = importlib.util.spec_from_file_location("hermes_shared_guidance", SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with mock.patch.dict(os.environ, {"HOME": str(self.home)}):
+            self.assertEqual(module.import_target(f"@{self.reply}"), self.reply)
+            self.assertIsNone(module.import_target("Shared rules."))
+            expanded, imports = module.read_guidance()
+        self.assertEqual(expanded, "Shared rules.\nReply in the owner's form.")
+        self.assertEqual(imports, [(self.reply, "Reply in the owner's form.")])
 
 
 if __name__ == "__main__":
