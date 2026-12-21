@@ -16,8 +16,8 @@ Hermes. Claude Code imports them directly through its entry file.
 - [rules/test_hermes_shared_guidance.py](rules/test_hermes_shared_guidance.py): the script's unit suite against a
   throwaway home directory.
 
-The reply form, the owner's words and the host scripts stay in
-[agentic-workstation-notes](../agentic-workstation-notes/README.md); this repository owns only `rules/`.
+The reply form, the owner's words and the host scripts stay in the sibling repository
+`~/projects/agentic-workstation-notes`; this repository owns only `rules/`.
 
 ## Checks
 
