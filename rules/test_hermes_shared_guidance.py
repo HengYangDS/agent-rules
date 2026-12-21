@@ -1,0 +1,89 @@
+"""hermes-shared-guidance.py against a throwaway HOME: its four modes, the once-per-conversation rule and its refusals.
+
+Run from the repository root: python3 -I -m unittest discover -s rules
+"""
+
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPT = pathlib.Path(__file__).resolve().with_name("hermes-shared-guidance.py")
+
+
+class Guidance(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.home = pathlib.Path(scratch.name).resolve()
+        rules = self.home / "projects/agent-rules/rules"
+        rules.mkdir(parents=True)
+        self.reply = rules / "reply-form.md"
+        self.reply.write_text("Reply in the owner's form.\n")
+        self.body = rules / "AGENTS.md"
+        self.body.write_text(f"Shared rules.\n@{self.reply}\n")
+
+    def run_hook(self, *args, stdin=""):
+        return subprocess.run(
+            [sys.executable, "-I", str(SCRIPT), *args],
+            env={**os.environ, "HOME": str(self.home)},
+            input=stdin,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+    def test_default_prints_the_body_with_its_import_and_repeats_only_after_it_is_gone(self):
+        done = self.run_hook()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        context = json.loads(done.stdout)["context"]
+        self.assertIn("Shared rules.", context)
+        self.assertIn("Reply in the owner's form.", context)
+        self.assertNotIn(f"@{self.reply}", context)
+
+        seen = json.dumps({"extra": {"conversation_history": [{"content": context}]}})
+        again = self.run_hook(stdin=seen)
+        self.assertEqual((again.returncode, again.stdout), (0, ""))
+
+    def test_plain_names_the_event_and_imports_only_lists_the_imported_files(self):
+        done = self.run_hook("--plain")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        output = json.loads(done.stdout)["hookSpecificOutput"]
+        self.assertEqual(output["hookEventName"], "SessionStart")
+        self.assertIn("Reply in the owner's form.", output["additionalContext"])
+
+        subagent = json.loads(self.run_hook("--plain", "--hook-event", "SubagentStart").stdout)
+        self.assertEqual(subagent["hookSpecificOutput"]["hookEventName"], "SubagentStart")
+
+        only = self.run_hook("--imports-only")
+        self.assertEqual(only.returncode, 0, only.stderr)
+        self.assertIn("source: ~/projects/agent-rules/rules/reply-form.md", only.stdout)
+        self.assertIn("Reply in the owner's form.", only.stdout)
+        self.assertNotIn("Shared rules.", only.stdout)
+
+    def test_missing_or_unsafe_guidance_fails_with_one_line_and_no_output(self):
+        self.body.chmod(0o666)
+        refused = self.run_hook()
+        self.assertEqual((refused.returncode, refused.stdout), (1, ""))
+        self.assertEqual(
+            refused.stderr.strip(), "Canonical workstation guidance could not be loaded."
+        )
+
+        self.body.chmod(0o644)
+        self.body.unlink()
+        self.assertEqual(self.run_hook("--plain").returncode, 1)
+
+    def test_an_import_outside_home_is_refused(self):
+        self.body.write_text(
+            f"Shared rules.\n@{pathlib.Path(tempfile.gettempdir()) / 'elsewhere.md'}\n"
+        )
+        refused = self.run_hook()
+        self.assertEqual((refused.returncode, refused.stdout), (1, ""))
+
+
+if __name__ == "__main__":
+    unittest.main()

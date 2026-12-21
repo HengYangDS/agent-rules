@@ -6,8 +6,15 @@ description = "Install the locked tools"
 run = "mise install --locked"
 
 [tasks.check]
-description = "Check the formatting without changing files"
-run = "ethos lane format --check --json"
+description = "Check the formatting without changing files, then run the rules suite"
+run = [
+  "ethos lane format --check --json",
+  "python3.14 -I -m unittest discover -s rules -p 'test_*.py'",
+]
+
+[tasks.test]
+description = "Run the rules unit suite"
+run = "python3.14 -I -m unittest discover -s rules -p 'test_*.py'"
 
 [tasks.fix]
 description = "Apply the formatting in a Work Lane; pass --expect-head with the lane head"
