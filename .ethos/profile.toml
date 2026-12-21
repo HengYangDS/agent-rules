@@ -1,0 +1,6 @@
+profile_id = "agent-rules"
+
+[openspec]
+material_paths = [
+  "**",
+]
