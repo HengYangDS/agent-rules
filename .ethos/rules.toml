@@ -1,0 +1,7 @@
+# rules/AGENTS.md is the one shared rules file every agent on this host loads, and this repository
+# owns it as a single document; it has more than 500 nonblank lines.
+[paradigm.size]
+document_nonblank_lines = 1000
+
+[paradigm.size.reasons]
+document_nonblank_lines = "rules/AGENTS.md is the single shared workstation rules document, kept as one file because every agent entry imports or delivers it whole."
