@@ -2,34 +2,31 @@
 
 ## 1. Repository content
 
-- [ ] 1.1 Add `rules/AGENTS.md` copied verbatim from the notes working tree; verify `cmp` against the source
-      succeeds and the file still states host admission rules 1–10.
-- [ ] 1.2 Add `rules/hermes-shared-guidance.py` with every `rules/AGENTS.md` source path at
-      `~/projects/agent-rules/rules/AGENTS.md`; verify no `agentic-workstation-notes/rules` remains in the file.
-- [ ] 1.3 Add `rules/test_hermes_shared_guidance.py` whose throwaway home is `projects/agent-rules/rules`; verify
-      `python3.14 -I -m unittest discover -s rules -p 'test_*.py'` passes.
-- [ ] 1.4 Write `README.md` (scope, source, checks) and the formatting and test tasks; verify `mise run check`
-      passes in the lane.
+- [x] 1.1 Add `rules/AGENTS.md` copied verbatim from the notes working tree; `cmp` succeeds and host admission rules
+      1–10 are present.
+- [x] 1.2 Add `rules/hermes-shared-guidance.py` with every source path at `~/projects/agent-rules/rules/AGENTS.md`;
+      no `agentic-workstation-notes/rules` remains in it.
+- [x] 1.3 Add `rules/test_hermes_shared_guidance.py` with the throwaway home at `projects/agent-rules/rules` and an
+      in-process test exercising the module; `python3.14 -I -m unittest discover -s rules -p 'test_*.py'` runs 5
+      tests OK and the isolated Ruff floor reports no findings.
+- [x] 1.4 Write `README.md`, the check and test tasks in `.config/mise/config.toml` and the prettier carrier
+      `.config/checks/prettier/prettier.toml`; `mise run check` exits 0.
+- [x] 1.5 Declare the static and behavior proof gates in `.ethos/profile.toml` with the locked `pyproject.toml` and
+      `uv.lock`, and pin Python, uv and ETHOS in mise with `mise.lock`; `mise run check` exits 0 and
+      `ethos status --json` reports `pass` and `ready`.
+- [x] 1.6 Raise the document length ceiling for `rules/AGENTS.md` to 1000 nonblank lines in `.ethos/rules.toml` with
+      its reason; `ethos status --json` reports no length gap.
 
-## 2. Readers in the home directory
+## Workflow follow-up
 
-- [ ] 2.1 Repoint `~/.local/libexec/agent/hermes-shared-guidance.py` to `rules/hermes-shared-guidance.py` here; verify
-      `readlink` shows the new target and `hermes-shared-guidance.py --plain` with the real HOME delivers the expanded
-      rules.
-- [ ] 2.2 Update `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/symphron/reply-form.md` and
-      `~/.claude/claude-harness.md` to the new path; verify each read-back names
-      `~/projects/agent-rules/rules/AGENTS.md` and the Claude import line resolves to this file.
+The home-directory readers and `agentic-workstation-notes` follow after this Change lands on `dev`, so the
+canonical path exists when they point at it.
 
-## 3. Notes readers and removal
-
-- [ ] 3.1 Point `libexec/queue-ticket.py` and `libexec/ethos-step.py` at `~/projects/agent-rules/rules/AGENTS.md`;
-      verify `python3.14 -I libexec/queue-ticket.py --memory-check` reads rule 9's bounds and both unit suites pass.
-- [ ] 3.2 Remove `rules/` from `agentic-workstation-notes`, drop `rules` from `justfile` and update `README.md` and
-      comments that cite `rules/AGENTS.md`; verify `just check` passes and no reference to `agentic-workstation-notes/rules`
-      remains in either repository outside history.
-
-## 4. Acceptance
-
-- [ ] 4.1 In `agentic-workstation-notes`, run `just check`; in `agent-rules`, run `mise run check`; both exit 0.
-- [ ] 4.2 Compare `hermes-shared-guidance.py --plain` output with the expanded source (body up to its final
-      section); they match.
+- Repoint `~/.local/libexec/agent/hermes-shared-guidance.py` to this repository's `rules/hermes-shared-guidance.py`;
+  verify `readlink` and `hermes-shared-guidance.py --plain` with the real HOME.
+- Update `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/symphron/reply-form.md` and
+  `~/.claude/claude-harness.md` to `~/projects/agent-rules/rules/AGENTS.md`; verify each read-back.
+- In `agentic-workstation-notes`, point `libexec/queue-ticket.py` and `libexec/ethos-step.py` at
+  `~/projects/agent-rules/rules/AGENTS.md`, remove `rules/` and its test-loop entry, and update the `justfile` and
+  `README.md` entries and comments that cite `rules/AGENTS.md`; verify `just check` and
+  `queue-ticket.py --memory-check`.
