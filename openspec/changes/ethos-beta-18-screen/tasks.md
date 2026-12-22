@@ -16,5 +16,5 @@
 
 ## 3. Acceptance
 
-- [ ] 3.1 Run the full proof in the Work Lane under a host admission ticket; the proof Attestation passes on the
+- [x] 3.1 Run the full proof in the Work Lane under a host admission ticket; the proof Attestation passes on the
       lane head and reports both declared gates passing.
