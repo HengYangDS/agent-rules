@@ -33,3 +33,6 @@ dimensions = ["behavior", "coverage"]
 evidence_class = "proof"
 trust_bearing = true
 timeout_seconds = 600
+
+[screen]
+modules = ["rules/hermes-shared-guidance.py"]

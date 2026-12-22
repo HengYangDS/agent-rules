@@ -116,6 +116,7 @@ def main(argv):
             json.dumps(
                 {"hookSpecificOutput": {"hookEventName": event, "additionalContext": body}},
                 ensure_ascii=False,
+                indent=2,
             )
         )
         return 0
@@ -125,7 +126,7 @@ def main(argv):
     )
     if already_delivered(context, read_payload()):
         return 0
-    print(json.dumps({"context": context}, ensure_ascii=False))
+    print(json.dumps({"context": context}, ensure_ascii=False, indent=2))
     return 0
 
 
