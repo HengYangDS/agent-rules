@@ -10,4 +10,4 @@
 
 ## 2. Acceptance
 
-- [ ] 2.1 Run `mise run check`; the format check and the unit suite pass.
+- [x] 2.1 Run `mise run check`; the format check and the unit suite pass.
