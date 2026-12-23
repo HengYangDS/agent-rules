@@ -2,7 +2,7 @@
 # Python and uv for ETHOS's behavior proof and the native checks; ethos for the check task.
 python = "3.14.11"
 uv = "0.14.0"
-"github:HengYangDS/ethos" = "0.2.0-beta.18"
+"github:HengYangDS/ethos" = "0.2.0"
 
 [settings]
 locked = true
