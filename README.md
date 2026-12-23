@@ -17,7 +17,8 @@ Hermes. Claude Code imports them directly through its entry file.
   throwaway home directory.
 
 The reply form, the owner's words and the host scripts stay in the sibling repository
-`~/projects/agentic-workstation-notes`; this repository owns only `rules/`.
+`~/projects/agentic-workstation-notes`. This repository owns the rules under `rules/` and its own
+ETHOS pin, profile and change records.
 
 ## Checks
 

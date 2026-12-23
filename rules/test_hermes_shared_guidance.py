@@ -81,6 +81,41 @@ class Guidance(unittest.TestCase):
         refused = self.run_hook()
         self.assertEqual((refused.returncode, refused.stdout), (1, ""))
 
+    def test_traversal_and_symlinked_directory_escapes_are_refused(self):
+        outside = self.home.parent / "outside.md"
+        outside.write_text("SECRET OUTSIDE HOME\n")
+        self.body.write_text(f"Shared rules.\n@{self.home}/../outside.md\n")
+        refused = self.run_hook()
+        self.assertEqual((refused.returncode, refused.stdout), (1, ""))
+        self.assertNotIn("SECRET OUTSIDE HOME", refused.stdout)
+
+        link = self.home / "linked"
+        link.symlink_to(outside.parent, target_is_directory=True)
+        self.body.write_text(f"Shared rules.\n@{link}/outside.md\n")
+        refused = self.run_hook()
+        self.assertEqual((refused.returncode, refused.stdout), (1, ""))
+        self.assertNotIn("SECRET OUTSIDE HOME", refused.stdout)
+
+    def test_a_home_relative_import_resolves_under_the_caller_home(self):
+        self.body.write_text("Shared rules.\n@~/projects/agent-rules/rules/reply-form.md\n")
+        done = self.run_hook()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        context = json.loads(done.stdout)["context"]
+        self.assertIn("Reply in the owner's form.", context)
+        self.assertNotIn("@~/", context)
+
+    def test_empty_and_oversized_guidance_are_refused(self):
+        self.body.write_text("")
+        self.assertEqual(self.run_hook().returncode, 1)
+
+        self.body.write_text("x" * 65537)
+        self.assertEqual(self.run_hook().returncode, 1)
+
+        self.reply.write_text("r" * 40000)
+        self.body.write_text("s" * 30000 + f"\n@{self.reply}\n")
+        oversized = self.run_hook()
+        self.assertEqual((oversized.returncode, oversized.stdout), (1, ""))
+
     def test_the_module_reads_its_imports_in_process(self):
         spec = importlib.util.spec_from_file_location("hermes_shared_guidance", SCRIPT)
         module = importlib.util.module_from_spec(spec)

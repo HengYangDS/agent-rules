@@ -2,8 +2,8 @@
 """Read canonical workstation guidance for agent hosts that cannot expand `@` imports.
 
 Since 2026-11-21 the canonical guidance is ~/projects/agent-rules/rules/AGENTS.md;
-since 2026-11-22 it imports the reply form (one `@/abs` line), which this script expands one
-level deep. Each agent's own entry file names it; the agent's native mechanism
+since 2026-11-22 it imports the reply form (one `@/abs` or `@~/` line), which this script expands
+one level deep. Each agent's own entry file names it; the agent's native mechanism
 delivers the body. Claude Code expands its `@/path` import lines itself. Codex expands nothing:
 its entry ~/.codex/AGENTS.md is navigation only, and the SessionStart and SubagentStart hooks
 below deliver the whole body in hookSpecificOutput.additionalContext, which Codex injects into
@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 MAX_BYTES = 65536
-IMPORT_LINE = re.compile(r"^@(/\S+)\s*$")
+IMPORT_LINE = re.compile(r"^@((?:~/|/)\S+)\s*$")
 
 
 def read_policy_file(path):
@@ -58,9 +58,13 @@ def import_target(line):
     match = IMPORT_LINE.match(line)
     if not match:
         return None
-    target = Path(match.group(1))
-    home = Path.home()
-    if not target.is_absolute() or home not in target.parents:
+    raw = match.group(1)
+    home = Path.home().resolve()
+    target = (Path.home() / raw[2:]) if raw.startswith("~/") else Path(raw)
+    if not target.is_absolute():
+        raise ValueError("import is not absolute")
+    target = target.resolve()
+    if home not in target.parents:
         raise ValueError("import outside the home directory")
     return target
 
