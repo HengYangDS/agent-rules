@@ -8,16 +8,24 @@ Hermes. Claude Code imports them directly through its entry file.
 - [rules/AGENTS.md](rules/AGENTS.md): the rules themselves — 信、达、雅 and its definition, the shared execution rules,
   the host-admission rules, the Semble scope and the compact instructions. It imports the owner's reply form from
   `rules/reply-form.md` by one `@` line.
-- [rules/reply-form.md](rules/reply-form.md), [rules/convention.md](rules/convention.md) and
-  [rules/claude-harness.md](rules/claude-harness.md): the other global rule documents every host reads. Host entry
-  files in `~/.claude`, `~/.codex`, `~/.hermes` and `~/.config/symphron` only navigate to these files.
+- [rules/reply-form.md](rules/reply-form.md): how every agent writes to the owner. `rules/AGENTS.md` imports it, so it
+  reaches Claude Code, Codex and Hermes alike.
+- [rules/convention.md](rules/convention.md): the output of `symphron convention`, imported by the Claude Code entry.
+  Do not edit it by hand; write the command's output here again when the convention changes. `symphron install` writes
+  the same text into the Codex and Hermes entries itself.
+- [rules/claude-harness.md](rules/claude-harness.md): the rules for Claude Code alone, imported by its entry.
 - [rules/hermes-shared-guidance.py](rules/hermes-shared-guidance.py): reads `rules/AGENTS.md` under the caller's home
   directory, expands its `@` imports one level deep, and delivers the result to the agent hosts that cannot expand
   imports. Codex runs it with `--plain` on SessionStart and SubagentStart; Hermes runs it with no argument from its
   `pre_llm_call` hook and receives the text once per conversation. It is linked into
   `~/.local/libexec/agent/hermes-shared-guidance.py`.
 - [rules/test_hermes_shared_guidance.py](rules/test_hermes_shared_guidance.py): the script's unit suite against a
-  throwaway home directory.
+  throwaway home directory. It also refuses rules that have outgrown the 65,536-byte delivery limit.
+- [rules/test_global_rules_layout.py](rules/test_global_rules_layout.py): checks that the four rule documents are here
+  and that `rules/AGENTS.md` imports the reply form from this repository.
+
+The host entries `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.hermes/SOUL.md` and `~/.config/symphron/reply-form.md`
+point to these files. The only rule text they hold is the block that `symphron install` generates.
 
 This repository owns every workstation global rule document and its ETHOS pin, profile and
 change records. Record data, the owner's words and host scripts stay in the sibling repository

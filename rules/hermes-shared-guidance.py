@@ -58,13 +58,8 @@ def import_target(line):
     match = IMPORT_LINE.match(line)
     if not match:
         return None
-    raw = match.group(1)
-    home = Path.home().resolve()
-    target = (Path.home() / raw[2:]) if raw.startswith("~/") else Path(raw)
-    if not target.is_absolute():
-        raise ValueError("import is not absolute")
-    target = target.resolve()
-    if home not in target.parents:
+    target = Path(match.group(1)).expanduser().resolve()
+    if not target.is_relative_to(Path.home().resolve()):
         raise ValueError("import outside the home directory")
     return target
 
@@ -93,11 +88,16 @@ def main(argv):
     plain = "--plain" in argv
     try:
         expanded, imports = read_guidance()
-    except (OSError, UnicodeError, ValueError):
+    except (
+        OSError,
+        RuntimeError,
+        UnicodeError,
+        ValueError,
+    ):  # RuntimeError: a symlink loop before 3.13
         print("Canonical workstation guidance could not be loaded.", file=sys.stderr)
         return 1
     if imports_only:
-        home = str(Path.home())
+        home = str(Path.home().resolve())
         parts = [
             "Workstation guidance imported by ~/.codex/AGENTS.md "
             "(each file below is its own authority):"

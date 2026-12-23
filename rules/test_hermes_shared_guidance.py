@@ -17,7 +17,7 @@ class Guidance(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
-        self.home = pathlib.Path(scratch.name).resolve()
+        self.home = pathlib.Path(scratch.name).resolve() / "home"
         rules = self.home / "projects/agent-rules/rules"
         rules.mkdir(parents=True)
         self.reply = rules / "reply-form.md"
@@ -25,10 +25,10 @@ class Guidance(unittest.TestCase):
         self.body = rules / "AGENTS.md"
         self.body.write_text(f"Shared rules.\n@{self.reply}\n")
 
-    def run_hook(self, *args, stdin=""):
+    def run_hook(self, *args, stdin="", home=None):
         return subprocess.run(
             [sys.executable, "-I", str(SCRIPT), *args],
-            env={**os.environ, "HOME": str(self.home)},
+            env={**os.environ, "HOME": str(home or self.home)},
             input=stdin,
             capture_output=True,
             text=True,
@@ -56,6 +56,10 @@ class Guidance(unittest.TestCase):
 
         subagent = json.loads(self.run_hook("--plain", "--hook-event", "SubagentStart").stdout)
         self.assertEqual(subagent["hookSpecificOutput"]["hookEventName"], "SubagentStart")
+
+        payload = json.dumps({"hook_event_name": "SubagentStart"})
+        named = json.loads(self.run_hook("--plain", stdin=payload).stdout)
+        self.assertEqual(named["hookSpecificOutput"]["hookEventName"], "SubagentStart")
 
         only = self.run_hook("--imports-only")
         self.assertEqual(only.returncode, 0, only.stderr)
@@ -103,6 +107,32 @@ class Guidance(unittest.TestCase):
         context = json.loads(done.stdout)["context"]
         self.assertIn("Reply in the owner's form.", context)
         self.assertNotIn("@~/", context)
+
+    def test_a_symlinked_home_and_a_link_inside_home_are_followed(self):
+        alias = self.home.parent / "alias"
+        alias.symlink_to(self.home, target_is_directory=True)
+        only = self.run_hook("--imports-only", home=alias)
+        self.assertEqual(only.returncode, 0, only.stderr)
+        self.assertIn("source: ~/projects/agent-rules/rules/reply-form.md", only.stdout)
+
+        (self.home / "link.md").symlink_to(self.reply)
+        self.body.write_text("Shared rules.\n@~/link.md\n")
+        self.assertIn("Reply in the owner's form.", self.run_hook().stdout)
+
+    def test_a_symlink_loop_is_refused_with_one_line(self):
+        loop = self.home / "loop.md"
+        loop.symlink_to(loop)
+        self.body.write_text("Shared rules.\n@~/loop.md\n")
+        refused = self.run_hook()
+        self.assertEqual((refused.returncode, refused.stdout), (1, ""))
+        self.assertEqual(len(refused.stderr.splitlines()), 1)
+
+    def test_the_repository_rules_fit_the_delivery_limit(self):
+        for target in (self.body, self.reply):
+            target.write_text(SCRIPT.with_name(target.name).read_text())
+        done = self.run_hook("--plain")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("# How to write to the owner", done.stdout)
 
     def test_empty_and_oversized_guidance_are_refused(self):
         self.body.write_text("")
