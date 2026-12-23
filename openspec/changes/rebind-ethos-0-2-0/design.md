@@ -37,7 +37,7 @@ version, checksum, download URL, asset API URL and GitHub attestation provenance
 ## Migration Plan
 
 1. Change the pin, run `mise lock` and `mise install --locked`, and confirm `mise exec --
-   ethos --version` reports `0.2.0`.
+ethos --version` reports `0.2.0`.
 2. Run `ethos hook install` and read back the hook runtime in `ethos status --json`.
 3. Run `mise run check` and the full proof in the Work Lane, then land through the normal
    lifecycle. Rollback: revert the commit; the previous pin and lock entry return.
