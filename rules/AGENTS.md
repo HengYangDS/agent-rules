@@ -46,7 +46,7 @@ sentence of each item can be cited alone.
 
 How every agent writes to the owner, delivered from its one source:
 
-@~/projects/agentic-workstation-notes/intent-and-communication/reply-form.md
+@~/projects/agent-rules/rules/reply-form.md
 
 ## Shared execution rules
 

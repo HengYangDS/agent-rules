@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ## [Unreleased]
 
+### Changed
+
+- Own every workstation global rule document in `rules/`: move the reply form, record convention and Claude harness rules here and point host entries at them.
+
 ### Fixed
 
 - Confine guidance imports to the caller's home after resolving `..` and symlinks, accept `@~/` imports, and cover the size and empty-file refusals with tests.

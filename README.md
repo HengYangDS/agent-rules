@@ -7,7 +7,10 @@ Hermes. Claude Code imports them directly through its entry file.
 
 - [rules/AGENTS.md](rules/AGENTS.md): the rules themselves — 信、达、雅 and its definition, the shared execution rules,
   the host-admission rules, the Semble scope and the compact instructions. It imports the owner's reply form from
-  `~/projects/agentic-workstation-notes/intent-and-communication/reply-form.md` by one `@` line.
+  `rules/reply-form.md` by one `@` line.
+- [rules/reply-form.md](rules/reply-form.md), [rules/convention.md](rules/convention.md) and
+  [rules/claude-harness.md](rules/claude-harness.md): the other global rule documents every host reads. Host entry
+  files in `~/.claude`, `~/.codex`, `~/.hermes` and `~/.config/symphron` only navigate to these files.
 - [rules/hermes-shared-guidance.py](rules/hermes-shared-guidance.py): reads `rules/AGENTS.md` under the caller's home
   directory, expands its `@` imports one level deep, and delivers the result to the agent hosts that cannot expand
   imports. Codex runs it with `--plain` on SessionStart and SubagentStart; Hermes runs it with no argument from its
@@ -16,9 +19,9 @@ Hermes. Claude Code imports them directly through its entry file.
 - [rules/test_hermes_shared_guidance.py](rules/test_hermes_shared_guidance.py): the script's unit suite against a
   throwaway home directory.
 
-The reply form, the owner's words and the host scripts stay in the sibling repository
-`~/projects/agentic-workstation-notes`. This repository owns the rules under `rules/` and its own
-ETHOS pin, profile and change records.
+This repository owns every workstation global rule document and its ETHOS pin, profile and
+change records. Record data, the owner's words and host scripts stay in the sibling repository
+`~/projects/agentic-workstation-notes`.
 
 ## Checks
 
