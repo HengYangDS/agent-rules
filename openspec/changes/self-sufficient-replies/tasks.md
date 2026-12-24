@@ -3,7 +3,7 @@
 ## 1. The text
 
 - [x] 1.1 Add the paragraph and the question section to `rules/reply-form.md` as the committee agreed.
-- [ ] 1.2 Run `mise run check`; format check and unit suite pass.
+- [x] 1.2 Run `mise run check`; format check and unit suite pass.
 
 ## 2. Acceptance
 
