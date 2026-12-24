@@ -7,4 +7,4 @@
 
 ## 2. Acceptance
 
-- [ ] 2.1 Run the full proof in the Work Lane under a host admission ticket.
+- [x] 2.1 Run the full proof in the Work Lane under a host admission ticket.
