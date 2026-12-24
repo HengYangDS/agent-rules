@@ -2,8 +2,9 @@
 """Read canonical workstation guidance for agent hosts that cannot expand `@` imports.
 
 Since 2026-11-21 the canonical guidance is ~/projects/agent-rules/rules/AGENTS.md;
-since 2026-11-22 it imports the reply form (one `@/abs` or `@~/` line), which this script expands
-one level deep. Each agent's own entry file names it; the agent's native mechanism
+it imports the reply form (2026-11-22) and the repository layout (2026-12-24), one `@~/` line
+each, and this script expands every import one level deep. Each agent's own entry file names
+it; the agent's native mechanism
 delivers the body. Claude Code expands its `@/path` import lines itself. Codex expands nothing:
 its entry ~/.codex/AGENTS.md is navigation only, and the SessionStart and SubagentStart hooks
 below deliver the whole body in hookSpecificOutput.additionalContext, which Codex injects into
