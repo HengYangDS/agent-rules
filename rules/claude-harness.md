@@ -32,9 +32,10 @@
   防静默失败的（kopia 备份核对、Hindsight 审计）、压外部日期或自己会停机的（DDWG 12-20、归档湖终判停掉
   `caffeinate` 下的守护进程）。
 - **定时任务的模型**：桌面应用的定时任务一律用 Claude Opus 5.6（owner 2026-12-23「退掉 5.5」，取代 2026-12-01 定的
-  Opus 5.5）。`create_scheduled_task` 与 `update_scheduled_task` 都有 `model` 参数，建任务时传 `claude-opus-5-6-cc`。
-  名字以网关菜单为准：应用配置
-  `~/Library/Application Support/Claude-3p/configLibrary/6500fbf3-029c-5c0d-842a-48ee47e228c5.json` 的 `inferenceModels`，
+  Opus 5.5）。`create_scheduled_task` 与 `update_scheduled_task` 都有 `model` 参数。传的名字不写死：网关换服务商就会换名，
+  从应用配置
+  `~/Library/Application Support/Claude-3p/configLibrary/6500fbf3-029c-5c0d-842a-48ee47e228c5.json` 的 `inferenceModels` 里取 `behavesAs` 为
+  `claude-opus-5-6` 那一条的 `name`（2026-12-24 切到 Suhe.AI 后是 `claude-code-opus-5-6`）；
   `update_scheduled_task` 的门也按这份名单校验；应用自带的模型目录 `model-catalog/catalog.json` 列的是官方名
   `claude-opus-5-6`，两边不同名，别按目录改。名字不在名单里时，应用拒为 `not_in_allowed_models`，会话回退到默认模型
   （2026-12-18、12-19、12-23 都出现过）；网关换名后，用 `update_scheduled_task` 把任务改成新名。应用写进注册表并在回执里
