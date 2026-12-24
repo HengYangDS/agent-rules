@@ -48,6 +48,11 @@ How every agent writes to the owner, delivered from its one source:
 
 @~/projects/agent-rules/rules/reply-form.md
 
+The repository-family layout rules for every agent on this host, delivered from its
+one source:
+
+@~/projects/agent-rules/rules/repository-layout.md
+
 ## Shared execution rules
 
 - **Global scope and terminal-state reasoning:** Across agents, repositories,
@@ -399,7 +404,8 @@ How every agent writes to the owner, delivered from its one source:
   username, historical audit directory or signing approval into portable
   runtime behavior. Migrate configuration separately from credentials.
 - **Semantic directory ownership:** Organize user-owned source by repository
-  family under `$HOME/projects`; use its `AGENTS.md` for the common layout.
+  family under `$HOME/projects`; use `~/projects/agent-rules/rules/repository-layout.md`
+  (delivered above) for the common layout.
   Source, mutable workspaces, immutable evidence, recovery, runtime state and
   reproducible derived output are distinct objects with distinct owners.
   Do not create hidden global worktree containers, scatter source copies, or

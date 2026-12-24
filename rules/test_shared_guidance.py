@@ -1,4 +1,4 @@
-"""hermes-shared-guidance.py against a throwaway HOME: its modes, repetition rule and refusals."""
+"""shared-guidance.py against a throwaway HOME: its modes, repetition rule and refusals."""
 
 import importlib.util
 import json
@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-SCRIPT = pathlib.Path(__file__).resolve().with_name("hermes-shared-guidance.py")
+SCRIPT = pathlib.Path(__file__).resolve().with_name("shared-guidance.py")
 
 
 class Guidance(unittest.TestCase):
@@ -128,26 +128,28 @@ class Guidance(unittest.TestCase):
         self.assertEqual(len(refused.stderr.splitlines()), 1)
 
     def test_the_repository_rules_fit_the_delivery_limit(self):
-        for target in (self.body, self.reply):
-            target.write_text(SCRIPT.with_name(target.name).read_text())
+        for name in ("AGENTS.md", "reply-form.md", "repository-layout.md"):
+            target = self.home / "projects/agent-rules/rules" / name
+            target.write_text(SCRIPT.with_name(name).read_text())
         done = self.run_hook("--plain")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("# How to write to the owner", done.stdout)
+        self.assertIn("# Local Repository Families", done.stdout)
 
     def test_empty_and_oversized_guidance_are_refused(self):
         self.body.write_text("")
         self.assertEqual(self.run_hook().returncode, 1)
 
-        self.body.write_text("x" * 65537)
+        self.body.write_text("x" * 98305)
         self.assertEqual(self.run_hook().returncode, 1)
 
-        self.reply.write_text("r" * 40000)
-        self.body.write_text("s" * 30000 + f"\n@{self.reply}\n")
+        self.reply.write_text("r" * 60000)
+        self.body.write_text("s" * 40000 + f"\n@{self.reply}\n")
         oversized = self.run_hook()
         self.assertEqual((oversized.returncode, oversized.stdout), (1, ""))
 
     def test_the_module_reads_its_imports_in_process(self):
-        spec = importlib.util.spec_from_file_location("hermes_shared_guidance", SCRIPT)
+        spec = importlib.util.spec_from_file_location("shared_guidance", SCRIPT)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         with mock.patch.dict(os.environ, {"HOME": str(self.home)}):

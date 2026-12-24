@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Own the repository-family layout rules in `rules/repository-layout.md`, imported by `rules/AGENTS.md`; `~/projects/AGENTS.md` points at it instead of holding a copy.
+- Rename the delivery program to `rules/shared-guidance.py` (link `~/.local/libexec/agent/shared-guidance.py`) and point the Codex and Hermes hooks at it.
+- Raise the delivery limit to 98,304 bytes and align Hermes `hooks.output_spill.max_chars` with it.
 - Own every workstation global rule document in `rules/`: move the reply form, record convention and Claude harness rules here and point host entries at them.
 - Lock ETHOS `0.2.0` instead of `0.2.0-beta.18`, and converge the hook runtime to it.
 

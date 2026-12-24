@@ -32,7 +32,7 @@ import stat
 import sys
 from pathlib import Path
 
-MAX_BYTES = 65536
+MAX_BYTES = 98304
 IMPORT_LINE = re.compile(r"^@((?:~/|/)\S+)\s*$")
 
 

@@ -35,4 +35,4 @@ trust_bearing = true
 timeout_seconds = 600
 
 [screen]
-modules = ["rules/hermes-shared-guidance.py"]
+modules = ["rules/shared-guidance.py"]

@@ -4,7 +4,13 @@ import unittest
 from pathlib import Path
 
 RULES = Path(__file__).resolve().parent
-DOCUMENTS = ("AGENTS.md", "reply-form.md", "convention.md", "claude-harness.md")
+DOCUMENTS = (
+    "AGENTS.md",
+    "reply-form.md",
+    "convention.md",
+    "claude-harness.md",
+    "repository-layout.md",
+)
 
 
 class GlobalRulesLayout(unittest.TestCase):
@@ -21,4 +27,10 @@ class GlobalRulesLayout(unittest.TestCase):
             for line in (RULES / "AGENTS.md").read_text().splitlines()
             if line.startswith("@")
         ]
-        self.assertEqual(imports, ["~/projects/agent-rules/rules/reply-form.md"])
+        self.assertEqual(
+            imports,
+            [
+                "~/projects/agent-rules/rules/reply-form.md",
+                "~/projects/agent-rules/rules/repository-layout.md",
+            ],
+        )
