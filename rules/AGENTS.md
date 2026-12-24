@@ -89,9 +89,9 @@ How every agent writes to the owner, delivered from its one source:
   project per day in that project's existing local evidence owner, cite
   evidence by reference, and give the owner its verdict in the conversation.
   A day without work on a project needs none, and a missed day is covered by
-  the next retrospective, not by a catch-up. Like the hourly review this is an
-  execution habit, not a scheduler: it authorizes no cron, automation,
-  background service, notification, session restart or expanded permissions.
+  the next retrospective, not by a catch-up. Like the hourly review, it
+  authorizes no cron, automation, background service, notification, session
+  restart or expanded permissions.
 - **Positive contracts and minimal verification:** In all repositories (owner,
   2026-12-19), define valid identities, relationships, states and effects once
   at their existing owner. Derive summaries and next actions from that contract.
@@ -132,7 +132,7 @@ How every agent writes to the owner, delivered from its one source:
   need uses. From his words of 2026-10-26 to 2026-11-21, make the experience of
   the developer, the user and the agent as good as it can be: a design that
   keeps calling on a person is at fault, and an interface or CLI is preferred to
-  driving a screen.
+  driving a screen. The owner does not accept computer use on desktop apps (2026-12-03).
 - **Actionable OpenSpec tasks:** Keep only dependency-ordered implementation and
   verification checkboxes in each active Change's native `tasks.md`. Give each a
   stable identity, one bounded action, observable completion condition, truthful
@@ -160,15 +160,15 @@ How every agent writes to the owner, delivered from its one source:
   current installation owner and Homebrew availability. Prefer the official
   Homebrew formula/cask. Use another official source only for a verified gap,
   record the reason, and keep one installation owner. Never install in parallel
-  merely because a vendor page suggests another installer. On this host one
+  merely because a vendor page suggests it. On this host one
   agent session changes Homebrew: the session that owns the host supply chain
   (工具链管理) installs, upgrades, reinstalls, uninstalls, pins, unpins and
   cleans up formulae and casks; any other agent session that needs one sends
   it the request and runs only read-only `brew` commands itself. The owner's
-  own shell and the CI guests' Homebrew are outside this. The owner gave
-  Homebrew to that session on 2026-11-26 (D-50) and had it written here on
-  2026-12-14 (D-155), after another session upgraded `mise` during a proof on
-  2026-12-13.
+  own shell and the CI guests are outside this. The owner gave
+  Homebrew to that session on 2026-11-26 (D-50); written here on 2026-12-14
+  (D-155), after another session upgraded `mise` during a proof on 2026-12-13.
+- **Host configuration leaves project repositories alone:** prefer a reversible change in the home directory or system settings (owner, 2026-12-24).
 - **Version policy:** Prefer the latest stable release, not beta/nightly.
   This covers the specifications and formats a repository declares it
   follows, such as Keep a Changelog (the owner's words of 2026-12-01).
@@ -219,8 +219,8 @@ How every agent writes to the owner, delivered from its one source:
   deterministic (no LLM in the loop), local-only delivery, and silence unless
   a finding is new against an accepted baseline whose entries each carry a
   reason; an auto-fixing, LLM-driven or push-notifying check needs the owner's
-  explicit request. This owner policy moved here on 2026-12-15 from the local
-  automation-governance package when that package went back to its publisher.
+  explicit request. This owner policy moved here on 2026-12-15 from the retired
+  automation-governance package.
 - **Context hygiene and provider flags:** A provider judges every request at its
   own boundary, and one it reads as seeking hidden reasoning is refused whole
   (Claude Code prints `Details: [reasoning_extraction]`, and no local setting
@@ -307,16 +307,15 @@ How every agent writes to the owner, delivered from its one source:
   raw count, CPU use, load, RSS or fan-out alone to cut features, clean up
   processes or impose a cap. Explicit owner preferences, authentication,
   privacy boundaries and task-specific approvals stay authoritative, and a
-  process lifecycle action needs the approval that suits it. The host admission
-  rules' declared load limit does not contradict this: it queues heavy work by
-  the owner's own declaration instead of cutting it.
+  process lifecycle action needs the approval that suits it. The host admission load limit queues heavy work by the owner's own
+  declaration instead of cutting it.
 - **Remotion export:** Keep Remotion's default `--chrome-mode=headless-shell`
   with an existing Chrome Headless Shell resolved through its installation
   owner. On this host the full Chrome for Testing listed compositions but
   failed the actual multi-page render, so a catalog listing is not render
   acceptance; qualify one bounded real export before relying on a browser.
-  This host fact moved here on 2026-12-15 from the local
-  remotion-best-practices package when that package went back to its publisher.
+  This host fact moved here on 2026-12-15 from the retired
+  remotion-best-practices package.
 - **Continuous housekeeping:** Classify artifacts as durable evidence, active
   owned state, foreign/unknown state or proved disposable residue. Remove only
   exact authorized disposable resources; preserve other agents, user windows
