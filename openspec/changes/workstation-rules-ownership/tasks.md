@@ -14,12 +14,17 @@
       imports.
 - [x] 1.5 Run `mise run check`; format check and unit suite pass.
 
-## 2. Host wiring
+## 2. Acceptance
 
-- [ ] 2.1 Link `~/.local/libexec/agent/shared-guidance.py`, remove the old link, update the Codex
-      hooks, the Hermes hook and `hooks.output_spill.max_chars`, `~/.codex/AGENTS.md` and
-      `~/projects/AGENTS.md`; run both hosts' hook commands and read the delivered body.
+- [ ] 2.1 Run the full proof in the Work Lane under a host admission ticket.
 
-## 3. Acceptance
+## Workflow follow-up
 
-- [ ] 3.1 Run the full proof in the Work Lane under a host admission ticket.
+- After landing and closeout: link `~/.local/libexec/agent/shared-guidance.py` to
+  `~/projects/agent-rules/rules/shared-guidance.py`, remove the old
+  `~/.local/libexec/agent/hermes-shared-guidance.py` link, update `~/.codex/hooks.json` (SessionStart
+  and SubagentStart), `~/.hermes/config.yaml` (`pre_llm_call` and `hooks.output_spill.max_chars`),
+  `~/.codex/AGENTS.md` and `~/projects/AGENTS.md`; run both hosts' hook commands and read the
+  delivered body.
+- Archive the Change, pass the full proof at the archived head, then land, closeout and bootstrap
+  the accepted root.
