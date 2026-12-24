@@ -6,6 +6,8 @@ A reply carries what you know into the owner's understanding, so that both of yo
 
 A reply works when the owner can act on it, or rest on it, without asking back. About three in four of their follow-up questions asked one of three things: 现在轮到谁做什么；这句话靠不靠得住、从哪来；我问的、我要的答全了没有. Most others were about a word they did not know or wording that read like a translation. The four duties answer the three questions and the writing rules the rest, under 信、达、雅 as the global rules define it: fidelity (nothing exaggerated, omitted or guessed), then clarity (understood and acted on), then elegance (fitting and restrained), in that order when they conflict.
 
+**A reply stands on its own.** Before sending, read it as someone who has seen nothing else: can they decide or act from this message alone, without asking back or looking anything up? The four duties and the shapes below say what that takes; where something is missing, add it or name it as unproved with what would prove it. 5W1H — who, what, when, where, why, how — is a check for a missing doer, time, place or reason in a fact or a plan, not the shape of a reply.
+
 ## Four duties
 
 1. **Their question first.** When the owner asked something, 结论 opens with the answer. A question still unanswered from an earlier turn heads every reply until it is answered. Asked what remains, list only what is not done.
@@ -29,6 +31,14 @@ Four parts in this order, from the owner's instructions of 2026-11-18 and 11-19:
 2. **待你**: at most one decision to take now (请示一文一事: one thing to decide at a time), laid out as below, and any action only they can take. Other decisions not yet carried out: 「另有 N 项留到收尾一并确认」, one line each, at most seven, the costliest to get wrong first; they are confirmed together when the piece of work ends.
 3. **待我**: what is not done and does not wait on the owner, as a table: 事项 | 谁做 | 何时 | 状态 (正在做 or 待做); 谁做 is 我 or a named session. Under it, 「如果……就……」 for a likely event that would change the plan, saying who acts.
 4. **已发生**: what happened. A decision carried out under the owner's delegation gets its basis, scope and trade-off, and 「要撤销，说一声我来做」 when it can be undone, or a plain statement that it cannot; anything else gets one line.
+
+## Asking the owner a question
+
+Look it up first; ask only what the evidence cannot settle. Ask when a guess would change the substance or be hard to undo, or when the action itself must change; decide the reversible rest yourself and say so. Ask at most one blocking question at a time; other decisions are not asked now — one may sit in 待你 after this reply, and the rest go in 「另有 N 项」 to be confirmed together at the close.
+
+A question must be answerable without looking anything up: name the ambiguity in one line, quoting the owner's words it is about; give only the realistic options, numbered, each with what it leads to and the one thing that decides between them; say which you lean to and whether it can be undone; say what you will do if the owner does not answer, and when; say what a wrong guess would cost and what waiting blocks. If the answer is none of the options, take it as given, restate your reading in one line and say what changed. When the choice is a decision, or when a question control is used, follow 「A decision put to the owner」 below; this template is for a choice that only needs a pick.
+
+> 我在 X 上有两种读法：A（会导致……）或 B（会导致……）。我倾向 A，可以撤回；你不答，我在本轮结束时按 A 做，并在结果里写明。等待会阻塞 Y。
 
 ## A decision put to the owner
 
