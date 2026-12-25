@@ -11,7 +11,7 @@ hosts that cannot expand `@` imports (Codex and Hermes), so every agent reads on
 
 The shared guidance MUST be read from `~/projects/agent-rules/rules/AGENTS.md` under the caller's home directory,
 and a source that is missing, not a regular file, not owned by the caller, writable by group or others, empty or
-larger than 65,536 bytes MUST be refused.
+larger than 98,304 bytes MUST be refused. The limit stated here MUST equal the delivery program's `MAX_BYTES`.
 
 #### Scenario: guidance is delivered from agent-rules
 
@@ -23,6 +23,12 @@ larger than 65,536 bytes MUST be refused.
 - **WHEN** `projects/agent-rules/rules/AGENTS.md` is missing or is writable by group or others
 - **THEN** the command exits 1, prints `Canonical workstation guidance could not be loaded.` on standard error, and
   prints nothing on standard output
+
+#### Scenario: the spec limit matches the program
+
+- **WHEN** the suite reads the limit stated in this specification and `MAX_BYTES` in
+  `rules/shared-guidance.py`
+- **THEN** the two numbers are equal
 
 ### Requirement: One-level import expansion
 
@@ -52,23 +58,6 @@ refused.
   `..`, or through a symlinked directory
 - **THEN** the command exits 1 with the refusal message and delivers no guidance
 
-### Requirement: Codex hook delivery mode
-
-`--plain` MUST print the JSON object `{"hookSpecificOutput": {"hookEventName": <event>, "additionalContext": <body>}}`,
-naming the event from stdin, or `SessionStart` when stdin carries none. `--imports-only` MUST list only the imported
-files and not the guidance body.
-
-#### Scenario: --plain names the hook event
-
-- **WHEN** the script runs with `--plain` and stdin carries a `SubagentStart` event
-- **THEN** the output is a JSON object whose `hookSpecificOutput.hookEventName` is `SubagentStart` and whose
-  `additionalContext` contains the expanded guidance
-
-#### Scenario: --imports-only lists only the imports
-
-- **WHEN** the script runs with `--imports-only`
-- **THEN** the output names each imported file with its source path and does not contain the guidance body
-
 ### Requirement: Hermes once-per-conversation delivery
 
 The default mode MUST print `{"context": <text>}` only when the conversation history on stdin does not already hold
@@ -78,6 +67,12 @@ that text verbatim, and nothing otherwise.
 
 - **WHEN** the default mode runs and the conversation history on stdin already holds the delivered context verbatim
 - **THEN** the script prints nothing and exits 0
+
+#### Scenario: every accepted payload spelling is honored
+
+- **WHEN** stdin names the hook event with `hook_event_name`, `hookEventName` or `event`, or carries the
+  conversation history in a message's `api_content` or `content` field
+- **THEN** the program reads that spelling the same way as the others
 
 ### Requirement: All global rule documents live in agent-rules
 
@@ -118,6 +113,11 @@ and MUST NOT hold a second copy, except the block that `symphron install` genera
 - **WHEN** `symphron convention` runs with the installed Symphron
 - **THEN** its output equals `rules/convention.md`
 
+#### Scenario: an undeclared rule document fails the layout check
+
+- **WHEN** a Markdown file exists under `rules/` that is not one of the five declared documents
+- **THEN** the layout test fails
+
 ### Requirement: Guidance fits the delivery limit
 
 The expanded guidance MUST stay within 98,304 bytes. Larger guidance MUST be refused, and the
@@ -146,3 +146,14 @@ imports MUST call that one link, and the link MUST resolve to the repository fil
   hook
 - **THEN** the command names `~/.local/libexec/agent/shared-guidance.py`, which resolves to
   `~/projects/agent-rules/rules/shared-guidance.py`
+
+### Requirement: Codex hook delivery output
+
+`--plain` MUST print the JSON object `{"hookSpecificOutput": {"hookEventName": <event>, "additionalContext": <body>}}`,
+naming the event from stdin, or `SessionStart` when stdin carries none.
+
+#### Scenario: --plain names the hook event
+
+- **WHEN** the script runs with `--plain` and stdin carries a `SubagentStart` event
+- **THEN** the output is a JSON object whose `hookSpecificOutput.hookEventName` is `SubagentStart` and whose
+  `additionalContext` contains the expanded guidance
