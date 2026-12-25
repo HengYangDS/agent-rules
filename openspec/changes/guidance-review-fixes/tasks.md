@@ -23,4 +23,4 @@
 ## 4. Acceptance
 
 - [x] 4.1 Run `mise run check`; the format check and the unit suite pass.
-- [ ] 4.2 Run the full proof in the Work Lane under a host admission ticket.
+- [x] 4.2 Run the full proof in the Work Lane under a host admission ticket.
