@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
 """Read canonical workstation guidance for agent hosts that cannot expand `@` imports.
 
-Since 2026-11-21 the canonical guidance is ~/projects/agent-rules/rules/AGENTS.md;
-it imports the reply form (2026-11-22) and the repository layout (2026-12-24), one `@~/` line
-each, and this script expands every import one level deep. Each agent's own entry file names
-it; the agent's native mechanism
-delivers the body. Claude Code expands its `@/path` import lines itself. Codex expands nothing:
-its entry ~/.codex/AGENTS.md is navigation only, and the SessionStart and SubagentStart hooks
-below deliver the whole body in hookSpecificOutput.additionalContext, which Codex injects into
-the session as developer context.
+The canonical guidance is ~/projects/agent-rules/rules/AGENTS.md; it imports the reply form and
+the repository layout, one `@~/` line each, and this script expands every import one level deep.
+Each agent's own entry file names it; the agent's native mechanism delivers the body. Claude Code
+expands its `@/path` import lines itself. Codex expands nothing: its entry ~/.codex/AGENTS.md is
+navigation only, and the SessionStart and SubagentStart hooks below deliver the whole body in
+hookSpecificOutput.additionalContext, which Codex injects into the session as developer context.
 Hermes has no global rules file and reads the same body through its pre_llm_call hook.
 
 Default (Hermes pre_llm_call hook): JSON {"context": ...} with the guidance and every import
-expanded in place, once per conversation. Hermes appends a hook's context to that
-turn's user message and replays it on every later request, so the whole text is sent only
-when the conversation history on stdin does not already hold it verbatim: on the first
-turn, after compaction dropped it, or after the guidance changed. Otherwise the hook prints
-nothing. Hermes cuts a hook's context above `hooks.output_spill.max_chars` (default 10,000)
-to a 500-character head and tail, so that setting must be at least MAX_BYTES (2026-11-21).
+expanded in place, once per conversation. Hermes appends a hook's context to that turn's user
+message and replays it on every later request, so the whole text is sent only when the conversation
+history on stdin does not already hold it verbatim: on the first turn, after compaction dropped it,
+or after the guidance changed. Otherwise the hook prints nothing. Hermes cuts a hook's context above
+`hooks.output_spill.max_chars` (default 10,000) to a 500-character head and tail, so that setting
+must be at least MAX_BYTES.
 
 --plain (Codex SessionStart and SubagentStart hooks): the same body in the JSON object
 {"hookSpecificOutput": {"hookEventName": <hook event from stdin, SessionStart if absent>,
 "additionalContext": <body>}}, the field Codex injects from these hooks as developer context.
---imports-only prints only the imported files, for an entry file that Codex still loads in
-full; no entry does that now, and the flag stays for a file that imports again.
 """
 
 import json
@@ -34,7 +30,10 @@ import sys
 from pathlib import Path
 
 MAX_BYTES = 98304
+SOURCE = Path("projects/agent-rules/rules/AGENTS.md")
 IMPORT_LINE = re.compile(r"^@((?:~/|/)\S+)\s*$")
+HOOK_EVENT_KEYS = ("hook_event_name", "hookEventName", "event")
+MESSAGE_TEXT_KEYS = ("api_content", "content")
 
 
 def read_policy_file(path):
@@ -55,23 +54,26 @@ def read_policy_file(path):
     return text
 
 
-def import_target(line):
+def import_target(line, home):
     match = IMPORT_LINE.match(line)
     if not match:
         return None
-    target = Path(match.group(1)).expanduser().resolve()
-    if not target.is_relative_to(Path.home().resolve()):
+    home = Path(home).expanduser().resolve()
+    raw = match.group(1)
+    target = (home / raw[2:]) if raw.startswith("~/") else Path(raw)
+    target = target.resolve()
+    if not target.is_relative_to(home):
         raise ValueError("import outside the home directory")
     return target
 
 
-def read_guidance():
-    source = Path.home() / "projects/agent-rules/rules/AGENTS.md"
-    text = read_policy_file(source)
+def read_guidance(home=None):
+    home = Path(home).expanduser() if home is not None else Path.home()
+    text = read_policy_file(home / SOURCE)
     lines = []
     imports = []
     for line in text.splitlines():
-        target = import_target(line)
+        target = import_target(line, home)
         if target is None:
             lines.append(line)
             continue
@@ -84,11 +86,45 @@ def read_guidance():
     return expanded, imports
 
 
-def main(argv):
-    imports_only = "--imports-only" in argv
+def hook_event(payload):
+    if not isinstance(payload, dict):
+        return None
+    for key in HOOK_EVENT_KEYS:
+        value = payload.get(key)
+        if isinstance(value, str) and value:
+            return value
+    return None
+
+
+def conversation_history(payload):
+    extra = payload.get("extra") if isinstance(payload, dict) else None
+    history = extra.get("conversation_history") if isinstance(extra, dict) else None
+    return history if isinstance(history, list) else []
+
+
+def message_texts(message):
+    if not isinstance(message, dict):
+        return
+    for key in MESSAGE_TEXT_KEYS:
+        value = message.get(key)
+        if isinstance(value, str):
+            yield value
+
+
+def already_delivered(context, payload):
+    """True when an earlier message of this conversation carries the whole context verbatim."""
+    for message in conversation_history(payload):
+        for text in message_texts(message):
+            if context in text:
+                return True
+    return False
+
+
+def main(argv, home=None, payload=None):
     plain = "--plain" in argv
+    home = Path(home).expanduser() if home is not None else Path.home()
     try:
-        expanded, imports = read_guidance()
+        expanded, _ = read_guidance(home)
     except (
         OSError,
         RuntimeError,
@@ -97,26 +133,17 @@ def main(argv):
     ):  # RuntimeError: a symlink loop before 3.13
         print("Canonical workstation guidance could not be loaded.", file=sys.stderr)
         return 1
-    if imports_only:
-        home = str(Path.home().resolve())
-        parts = [
-            "Workstation guidance imported by ~/.codex/AGENTS.md "
-            "(each file below is its own authority):"
-        ]
-        for target, body in imports:
-            parts.append(f"<!-- source: {str(target).replace(home, '~', 1)} -->\n{body}")
-        print("\n\n".join(parts))
-        return 0
+    if payload is None:
+        payload = read_payload()
     if plain:
-        home = str(Path.home())
-        source = str(Path.home() / "projects/agent-rules/rules/AGENTS.md")
+        source = str(home / SOURCE)
         body = (
             "Workstation guidance named by the entry file "
-            f"({source.replace(home, '~', 1)}); this is its body:\n\n{expanded}"
+            f"({source.replace(str(home), '~', 1)}); this is its body:\n\n{expanded}"
         )
         # Codex injects a SessionStart hook's context through hookSpecificOutput, not raw
         # stdout; the event name tells Codex which wire struct carries the field.
-        event = read_hook_event(argv) or "SessionStart"
+        event = hook_event(payload) or "SessionStart"
         print(
             json.dumps(
                 {"hookSpecificOutput": {"hookEventName": event, "additionalContext": body}},
@@ -125,11 +152,8 @@ def main(argv):
             )
         )
         return 0
-    context = (
-        "Shared workstation guidance (source: ~/projects/agent-rules/rules/AGENTS.md):\n\n"
-        + expanded
-    )
-    if already_delivered(context, read_payload()):
+    context = f"Shared workstation guidance (source: ~/{SOURCE}):\n\n" + expanded
+    if already_delivered(context, payload):
         return 0
     print(json.dumps({"context": context}, ensure_ascii=False, indent=2))
     return 0
@@ -156,37 +180,6 @@ def read_payload():
         payload = None
     _STDIN_PAYLOAD = payload if isinstance(payload, dict) else None
     return _STDIN_PAYLOAD
-
-
-def read_hook_event(argv):
-    """The hook event name from the payload, or ``--hook-event NAME`` when the host omits it."""
-    if "--hook-event" in argv:
-        index = argv.index("--hook-event") + 1
-        return argv[index] if index < len(argv) else None
-    payload = read_payload()
-    if not isinstance(payload, dict):
-        return None
-    for key in ("hook_event_name", "hookEventName", "event"):
-        value = payload.get(key)
-        if isinstance(value, str) and value:
-            return value
-    return None
-
-
-def already_delivered(context, payload):
-    """True when an earlier message of this conversation carries the whole context verbatim."""
-    extra = payload.get("extra") if isinstance(payload, dict) else None
-    history = extra.get("conversation_history") if isinstance(extra, dict) else None
-    if not isinstance(history, list):
-        return False
-    for message in history:
-        if not isinstance(message, dict):
-            continue
-        for field in ("api_content", "content"):
-            value = message.get(field)
-            if isinstance(value, str) and context in value:
-                return True
-    return False
 
 
 if __name__ == "__main__":

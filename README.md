@@ -23,8 +23,9 @@ Hermes. Claude Code imports them directly through its entry file.
   `~/.local/libexec/agent/shared-guidance.py`.
 - [rules/test_shared_guidance.py](rules/test_shared_guidance.py): the script's unit suite against a
   throwaway home directory. It also refuses rules that have outgrown the 98,304-byte delivery limit.
-- [rules/test_global_rules_layout.py](rules/test_global_rules_layout.py): checks that the five rule documents are here
-  and that `rules/AGENTS.md` imports the reply form and the repository layout from this repository.
+- [rules/test_global_rules_layout.py](rules/test_global_rules_layout.py): checks that the rules directory holds
+  exactly the five rule documents and that `rules/AGENTS.md` imports the reply form and the repository layout from
+  this repository.
 
 The host entries `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.hermes/SOUL.md`, `~/.config/symphron/reply-form.md`
 and `~/projects/AGENTS.md` point to these files. The only rule text they hold is the block that `symphron install` generates.

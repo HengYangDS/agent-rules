@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- State the delivery limit once: the shared-guidance spec now says 98,304 bytes like the program, and a test fails when the two disagree.
+- Remove the caller-less `--imports-only` and `--hook-event` modes; `--plain` reads the hook event from the payload only.
+- Read the canonical source path from one constant in `rules/shared-guidance.py` and accept the caller's home as a parameter.
+- Accept every hook payload field spelling in one adapter and test each one; cover the non-regular-file and foreign-owner refusals.
+- Make the layout test compare the `rules/` directory with the five declared documents, and assert `VERSION` and `pyproject.toml` declare the same version.
 - Own the repository-family layout rules in `rules/repository-layout.md`, imported by `rules/AGENTS.md`; `~/projects/AGENTS.md` points at it instead of holding a copy.
 - Rename the delivery program to `rules/shared-guidance.py` (link `~/.local/libexec/agent/shared-guidance.py`) and point the Codex and Hermes hooks at it.
 - Raise the delivery limit to 98,304 bytes and align Hermes `hooks.output_spill.max_chars` with it.

@@ -1,9 +1,11 @@
 """Every workstation global rule document lives in this repository's rules directory."""
 
+import re
 import unittest
 from pathlib import Path
 
 RULES = Path(__file__).resolve().parent
+ROOT = RULES.parent
 DOCUMENTS = (
     "AGENTS.md",
     "reply-form.md",
@@ -15,11 +17,11 @@ DOCUMENTS = (
 
 class GlobalRulesLayout(unittest.TestCase):
     def test_every_global_rule_document_lives_in_rules(self):
+        found = tuple(sorted(path.name for path in RULES.glob("*.md")))
+        self.assertEqual(found, tuple(sorted(DOCUMENTS)))
         for name in DOCUMENTS:
             with self.subTest(name=name):
-                path = RULES / name
-                self.assertTrue(path.is_file())
-                self.assertTrue(path.read_text().strip())
+                self.assertTrue((RULES / name).read_text().strip())
 
     def test_shared_rules_import_the_repository_reply_form(self):
         imports = [
@@ -34,3 +36,8 @@ class GlobalRulesLayout(unittest.TestCase):
                 "~/projects/agent-rules/rules/repository-layout.md",
             ],
         )
+
+    def test_the_version_sources_agree(self):
+        manifest = (ROOT / "pyproject.toml").read_text()
+        declared = re.search(r'^version = "([^"]+)"', manifest, re.MULTILINE).group(1)
+        self.assertEqual((ROOT / "VERSION").read_text().strip(), declared)
