@@ -96,18 +96,17 @@ class Guidance(unittest.TestCase):
         self.assertEqual(self.run_main("--plain")[0], 1)
 
     def test_a_non_regular_file_and_a_foreign_owner_are_refused(self):
-        pipe = self.home / "pipe.md"
-        os.mkfifo(pipe)
-        self.body.write_text("Shared rules.\n@~/pipe.md\n")
-        self.assertEqual(self.run_main()[0], 1)
+        pipe = types.SimpleNamespace(st_mode=stat.S_IFIFO | 0o600, st_uid=os.getuid())
+        with mock.patch.object(self.module.os, "fstat", return_value=pipe):
+            self.assertEqual(self.run_main()[0], 1)
 
-        self.body.write_text("Shared rules.\n")
         foreign = types.SimpleNamespace(st_mode=stat.S_IFREG | 0o600, st_uid=os.getuid() + 1)
         with mock.patch.object(self.module.os, "fstat", return_value=foreign):
             self.assertEqual(self.run_main()[0], 1)
 
     def test_an_import_outside_home_is_refused(self):
-        outside = pathlib.Path(tempfile.gettempdir()) / "elsewhere.md"
+        outside = self.home.parent / "elsewhere.md"
+        outside.write_text("SECRET OUTSIDE HOME\n")
         self.body.write_text(f"Shared rules.\n@{outside}\n")
         self.assertEqual(self.run_main()[:2], (1, ""))
 
@@ -181,12 +180,31 @@ class Guidance(unittest.TestCase):
         self.assertEqual(imports, [(self.reply, "Reply in the owner's form.")])
 
     def test_the_spec_states_the_program_limit(self):
-        deltas = sorted((ROOT / "openspec/changes").glob("*/specs/shared-guidance/spec.md"))
-        text = (deltas[-1] if deltas else SPEC).read_text()
         stated = {
-            int(value.replace(",", "")) for value in re.findall(r"larger than ([\d,]+) bytes", text)
+            int(value.replace(",", ""))
+            for value in re.findall(r"larger than ([\d,]+) bytes", SPEC.read_text())
         }
         self.assertEqual(stated, {self.module.MAX_BYTES})
+        for delta in (ROOT / "openspec/changes").glob("*/specs/shared-guidance/spec.md"):
+            stated_delta = {
+                int(value.replace(",", ""))
+                for value in re.findall(r"larger than ([\d,]+) bytes", delta.read_text())
+            }
+            if stated_delta:
+                self.assertEqual(stated_delta, {self.module.MAX_BYTES}, delta)
+
+    def test_the_script_reads_the_hook_payload_from_stdin(self):
+        context = json.loads(self.run_hook().stdout)["context"]
+        seen = json.dumps({"extra": {"conversation_history": [{"content": context}]}})
+        again = self.run_hook(stdin=seen)
+        self.assertEqual((again.returncode, again.stdout), (0, ""))
+
+        payload = json.dumps({"hook_event_name": "SubagentStart"})
+        named = self.run_hook("--plain", stdin=payload)
+        self.assertEqual(named.returncode, 0, named.stderr)
+        self.assertEqual(
+            json.loads(named.stdout)["hookSpecificOutput"]["hookEventName"], "SubagentStart"
+        )
 
     def test_the_script_runs_as_a_program_with_a_host_home(self):
         plain = self.run_hook("--plain")

@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 - Read the canonical source path from one constant in `rules/shared-guidance.py` and accept the caller's home as a parameter.
 - Accept every hook payload field spelling in one adapter and test each one; cover the non-regular-file and foreign-owner refusals.
 - Make the layout test compare the `rules/` directory with the five declared documents, and assert `VERSION` and `pyproject.toml` declare the same version.
+- Drive the real delivery script through stdin for both modes in the tests, mock a FIFO mode for the non-regular-file refusal, create the outside-home file the refusal test names, read the spec limit from the main spec, and walk `rules/` recursively for the closed document set. The `~/.codex/hooks.json` `additionalContextLimit` of 16,411 tokens stays: the delivered body measures 15,996 `o200k_base` tokens.
 - Own the repository-family layout rules in `rules/repository-layout.md`, imported by `rules/AGENTS.md`; `~/projects/AGENTS.md` points at it instead of holding a copy.
 - Rename the delivery program to `rules/shared-guidance.py` (link `~/.local/libexec/agent/shared-guidance.py`) and point the Codex and Hermes hooks at it.
 - Raise the delivery limit to 98,304 bytes and align Hermes `hooks.output_spill.max_chars` with it.

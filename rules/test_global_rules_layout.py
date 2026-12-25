@@ -17,11 +17,13 @@ DOCUMENTS = (
 
 class GlobalRulesLayout(unittest.TestCase):
     def test_every_global_rule_document_lives_in_rules(self):
-        found = tuple(sorted(path.name for path in RULES.glob("*.md")))
+        found = tuple(sorted(str(path.relative_to(RULES)) for path in RULES.rglob("*.md")))
         self.assertEqual(found, tuple(sorted(DOCUMENTS)))
         for name in DOCUMENTS:
             with self.subTest(name=name):
-                self.assertTrue((RULES / name).read_text().strip())
+                path = RULES / name
+                self.assertTrue(path.is_file())
+                self.assertTrue(path.read_text().strip())
 
     def test_shared_rules_import_the_repository_reply_form(self):
         imports = [
