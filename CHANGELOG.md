@@ -4,6 +4,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-27
+
+### Added
+
+- Add `exclude-newer = "24 hours"` to `[tool.uv]` and `tiktoken` to the dev dependency group; a delivery-suite
+  test measures the `--plain` body against Codex's 16,411-token `additionalContextLimit` and skips when
+  `tiktoken` is missing.
+- Record in the README that the repository has no remote, so the ETHOS paradigm's pipeline proof gap is
+  accepted.
+
 ### Changed
 
 - Name the convention check in the README's description of the layout test.

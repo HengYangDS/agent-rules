@@ -18,6 +18,8 @@ from unittest import mock
 SCRIPT = pathlib.Path(__file__).resolve().with_name("shared-guidance.py")
 ROOT = SCRIPT.parent.parent
 SPEC = ROOT / "openspec/specs/shared-guidance/spec.md"
+# ~/.codex/hooks.json additionalContextLimit for the SessionStart and SubagentStart hooks.
+CODEX_ADDITIONAL_CONTEXT_LIMIT = 16411
 
 
 def load_module():
@@ -192,6 +194,20 @@ class Guidance(unittest.TestCase):
             }
             if stated_delta:
                 self.assertEqual(stated_delta, {self.module.MAX_BYTES}, delta)
+
+    def test_the_plain_body_fits_the_codex_token_limit(self):
+        try:
+            import tiktoken
+        except ImportError:
+            self.skipTest("tiktoken is not installed")
+        for name in ("AGENTS.md", "reply-form.md", "repository-layout.md"):
+            target = self.home / "projects/agent-rules/rules" / name
+            target.write_text(SCRIPT.with_name(name).read_text())
+        plain = self.run_hook("--plain")
+        self.assertEqual(plain.returncode, 0, plain.stderr)
+        body = json.loads(plain.stdout)["hookSpecificOutput"]["additionalContext"]
+        tokens = len(tiktoken.get_encoding("o200k_base").encode(body))
+        self.assertLessEqual(tokens, CODEX_ADDITIONAL_CONTEXT_LIMIT)
 
     def test_the_script_reads_the_hook_payload_from_stdin(self):
         context = json.loads(self.run_hook().stdout)["context"]

@@ -22,7 +22,8 @@ Hermes. Claude Code imports them directly through its entry file.
   `pre_llm_call` hook and receives the text once per conversation. It is linked into
   `~/.local/libexec/agent/shared-guidance.py`.
 - [rules/test_shared_guidance.py](rules/test_shared_guidance.py): the script's unit suite against a
-  throwaway home directory. It also refuses rules that have outgrown the delivery limit (`MAX_BYTES`).
+  throwaway home directory. It also refuses rules that have outgrown the delivery limit (`MAX_BYTES`) and
+  measures the `--plain` body against Codex's token limit.
 - [rules/test_global_rules_layout.py](rules/test_global_rules_layout.py): checks that the rules directory holds
   exactly the five rule documents, that `rules/AGENTS.md` imports the reply form and the repository layout from
   this repository, and that `rules/convention.md` equals `symphron convention` output.
@@ -38,4 +39,8 @@ change records. Record data, the owner's words and host scripts stay in the sibl
 
 `mise run check` runs ETHOS's format check and the unit suite; `mise run test` runs the suite alone; `mise run fix`
 applies the formatting in a Work Lane. `python3.14 -I -m unittest discover -s rules -p 'test_*.py'` from the
-repository root is the suite itself.
+repository root is the suite itself. The delivery suite also measures the `--plain` body against Codex's
+`additionalContextLimit` of 16,411 `o200k_base` tokens when `tiktoken` is installed.
+
+This repository has no remote, so it has no CI pipeline; the ETHOS paradigm's pipeline proof gap is accepted
+for that reason.
