@@ -24,6 +24,8 @@
 
 - [x] 3.1 Run `mise run check` and `uv lock --check`; both pass. (2026-12-27: `mise run
 check` passed with 20 tests OK (1 skipped without tiktoken); `uv lock --check` passes.)
-- [ ] 3.2 Run the full proof in the Work Lane under a host admission ticket.
+- [x] 3.2 Run the full proof in the Work Lane under a host admission ticket. (2026-12-27:
+      ticket 79369, admitted 06:52:03, released 06:53:16 exit 0; `pass proven`, attestation
+      `e2c9bdc8…` on head `79e0a63`.)
 
 Workflow follow-up, not tasks: tag `v0.1.0-alpha.1` at the landed head after landing.
