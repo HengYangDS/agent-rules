@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Lock ETHOS `0.3.0-beta.1` instead of `0.2.0` and converge the hook runtime to it;
+  `openspec/config.yaml` gains the paradigm's shared design rule on derived measures and protected
+  outcomes, and `uv.lock` moves pygments to 2.21.1. No requirement of a specification changes
+  (`skip_specs`).
 - State the delivery limit once: the shared-guidance spec now says 98,304 bytes like the program, and a test fails when the two disagree.
 - Remove the caller-less `--imports-only` and `--hook-event` modes; `--plain` reads the hook event from the payload only.
 - Read the canonical source path from one constant in `rules/shared-guidance.py` and accept the caller's home as a parameter.
