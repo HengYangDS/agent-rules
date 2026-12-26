@@ -22,7 +22,7 @@ Hermes. Claude Code imports them directly through its entry file.
   `pre_llm_call` hook and receives the text once per conversation. It is linked into
   `~/.local/libexec/agent/shared-guidance.py`.
 - [rules/test_shared_guidance.py](rules/test_shared_guidance.py): the script's unit suite against a
-  throwaway home directory. It also refuses rules that have outgrown the 98,304-byte delivery limit.
+  throwaway home directory. It also refuses rules that have outgrown the delivery limit (`MAX_BYTES`).
 - [rules/test_global_rules_layout.py](rules/test_global_rules_layout.py): checks that the rules directory holds
   exactly the five rule documents and that `rules/AGENTS.md` imports the reply form and the repository layout from
   this repository.

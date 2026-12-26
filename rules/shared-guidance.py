@@ -71,19 +71,16 @@ def read_guidance(home=None):
     home = Path(home).expanduser() if home is not None else Path.home()
     text = read_policy_file(home / SOURCE)
     lines = []
-    imports = []
     for line in text.splitlines():
         target = import_target(line, home)
         if target is None:
             lines.append(line)
             continue
-        body = read_policy_file(target)
-        imports.append((target, body))
-        lines.append(body)
+        lines.append(read_policy_file(target))
     expanded = "\n".join(lines)
     if len(expanded.encode("utf-8")) > MAX_BYTES:
         raise ValueError("expanded policy too large")
-    return expanded, imports
+    return expanded
 
 
 def hook_event(payload):
@@ -124,7 +121,7 @@ def main(argv, home=None, payload=None):
     plain = "--plain" in argv
     home = Path(home).expanduser() if home is not None else Path.home()
     try:
-        expanded, _ = read_guidance(home)
+        expanded = read_guidance(home)
     except (
         OSError,
         RuntimeError,

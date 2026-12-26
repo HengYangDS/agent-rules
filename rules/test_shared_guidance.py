@@ -165,7 +165,7 @@ class Guidance(unittest.TestCase):
         self.body.write_text("")
         self.assertEqual(self.run_main()[0], 1)
 
-        self.body.write_text("x" * 98305)
+        self.body.write_text("x" * (self.module.MAX_BYTES + 1))
         self.assertEqual(self.run_main()[0], 1)
 
         self.reply.write_text("r" * 60000)
@@ -175,9 +175,9 @@ class Guidance(unittest.TestCase):
     def test_the_module_reads_its_imports_in_process(self):
         self.assertEqual(self.module.import_target(f"@{self.reply}", self.home), self.reply)
         self.assertIsNone(self.module.import_target("Shared rules.", self.home))
-        expanded, imports = self.module.read_guidance(self.home)
-        self.assertEqual(expanded, "Shared rules.\nReply in the owner's form.")
-        self.assertEqual(imports, [(self.reply, "Reply in the owner's form.")])
+        self.assertEqual(
+            self.module.read_guidance(self.home), "Shared rules.\nReply in the owner's form."
+        )
 
     def test_the_spec_states_the_program_limit(self):
         stated = {

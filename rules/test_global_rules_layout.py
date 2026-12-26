@@ -1,6 +1,8 @@
 """Every workstation global rule document lives in this repository's rules directory."""
 
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -38,6 +40,14 @@ class GlobalRulesLayout(unittest.TestCase):
                 "~/projects/agent-rules/rules/repository-layout.md",
             ],
         )
+
+    def test_the_record_convention_matches_its_generator(self):
+        if shutil.which("symphron") is None:
+            self.skipTest("symphron is not installed")
+        output = subprocess.run(
+            ["symphron", "convention"], capture_output=True, text=True, timeout=30, check=True
+        ).stdout
+        self.assertEqual((RULES / "convention.md").read_text(), output)
 
     def test_the_version_sources_agree(self):
         manifest = (ROOT / "pyproject.toml").read_text()
