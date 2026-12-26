@@ -17,12 +17,12 @@ run = "mise install --locked"
 description = "Check the formatting without changing files, then run the rules suite"
 run = [
   "ethos lane format --check --json",
-  "python3.14 -I -m unittest discover -s rules -p 'test_*.py'",
+  "uv run --quiet --frozen python -I -m unittest discover -s rules -p 'test_*.py'",
 ]
 
 [tasks.test]
 description = "Run the rules unit suite"
-run = "python3.14 -I -m unittest discover -s rules -p 'test_*.py'"
+run = "uv run --quiet --frozen python -I -m unittest discover -s rules -p 'test_*.py'"
 
 [tasks.fix]
 description = "Apply the formatting in a Work Lane; pass --expect-head with the lane head"

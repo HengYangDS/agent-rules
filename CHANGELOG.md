@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ## [Unreleased]
 
+### Changed
+
+- Run the `mise` `check` and `test` tasks through `uv run --quiet --frozen python` so the delivery
+  suite measures the `--plain` body against Codex's token limit instead of skipping; extract the
+  rule-file copy loop into one test helper.
+
 ## [0.1.0-alpha.1] - 2026-12-27
 
 ### Added

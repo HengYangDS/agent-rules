@@ -48,6 +48,11 @@ class Guidance(unittest.TestCase):
             code = self.module.main(list(args), home=home or self.home, payload=payload or {})
         return code, out.getvalue(), err.getvalue()
 
+    def copy_repository_rules(self):
+        for name in ("AGENTS.md", "reply-form.md", "repository-layout.md"):
+            target = self.home / "projects/agent-rules/rules" / name
+            target.write_text(SCRIPT.with_name(name).read_text())
+
     def run_hook(self, *args, stdin="", home=None):
         return subprocess.run(
             [sys.executable, "-I", str(SCRIPT), *args],
@@ -155,9 +160,7 @@ class Guidance(unittest.TestCase):
         self.assertEqual(len(err.splitlines()), 1)
 
     def test_the_repository_rules_fit_the_delivery_limit(self):
-        for name in ("AGENTS.md", "reply-form.md", "repository-layout.md"):
-            target = self.home / "projects/agent-rules/rules" / name
-            target.write_text(SCRIPT.with_name(name).read_text())
+        self.copy_repository_rules()
         code, out, err = self.run_main("--plain")
         self.assertEqual(code, 0, err)
         self.assertIn("# How to write to the owner", out)
@@ -200,9 +203,7 @@ class Guidance(unittest.TestCase):
             import tiktoken
         except ImportError:
             self.skipTest("tiktoken is not installed")
-        for name in ("AGENTS.md", "reply-form.md", "repository-layout.md"):
-            target = self.home / "projects/agent-rules/rules" / name
-            target.write_text(SCRIPT.with_name(name).read_text())
+        self.copy_repository_rules()
         plain = self.run_hook("--plain")
         self.assertEqual(plain.returncode, 0, plain.stderr)
         body = json.loads(plain.stdout)["hookSpecificOutput"]["additionalContext"]
