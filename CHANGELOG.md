@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Name the convention check in the README's description of the layout test.
 - Add a layout test that compares `rules/convention.md` with `symphron convention` output (skipped when the command is missing); derive the oversized-guidance test input from `MAX_BYTES`; drop the caller-less `imports` return of `read_guidance`; stop repeating the delivery limit in the README.
 - Lock ETHOS `0.3.0-beta.1` instead of `0.2.0` and converge the hook runtime to it;
   `openspec/config.yaml` gains the paradigm's shared design rule on derived measures and protected
