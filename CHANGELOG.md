@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- State in the README that the `mise` tasks run the suite in the locked uv environment, so the token check always
+  runs there, and the bare `python3.14 -I` command skips it without `tiktoken`.
 - Run the `mise` `check` and `test` tasks through `uv run --quiet --frozen python` so the delivery
   suite measures the `--plain` body against Codex's token limit instead of skipping; extract the
   rule-file copy loop into one test helper.

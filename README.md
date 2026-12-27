@@ -37,10 +37,12 @@ change records. Record data, the owner's words and host scripts stay in the sibl
 
 ## Checks
 
-`mise run check` runs ETHOS's format check and the unit suite; `mise run test` runs the suite alone; `mise run fix`
-applies the formatting in a Work Lane. `python3.14 -I -m unittest discover -s rules -p 'test_*.py'` from the
-repository root is the suite itself. The delivery suite also measures the `--plain` body against Codex's
-`additionalContextLimit` of 16,411 `o200k_base` tokens when `tiktoken` is installed.
+`mise run check` runs ETHOS's format check and the unit suite in the locked uv environment; `mise run test` runs
+the suite alone there; `mise run fix` applies the formatting in a Work Lane.
+`python3.14 -I -m unittest discover -s rules -p 'test_*.py'` from the repository root is the suite itself without
+the dev group. The delivery suite measures the `--plain` body against Codex's `additionalContextLimit` of 16,411
+`o200k_base` tokens; the mise tasks always run that check, and the bare command skips it when `tiktoken` is not
+installed.
 
 This repository has no remote, so it has no CI pipeline; the ETHOS paradigm's pipeline proof gap is accepted
 for that reason.
