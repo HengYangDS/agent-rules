@@ -9,4 +9,4 @@
 ## 2. Acceptance
 
 - [x] 2.1 Run `mise run check`; the format check and the unit suite pass with no skip. (2026-12-27: format check passed; 20 tests OK, no skip.)
-- [ ] 2.2 Run the full proof in the Work Lane under a host admission ticket.
+- [x] 2.2 Run the full proof in the Work Lane under a host admission ticket. (2026-12-27: ticket 78745, admitted 08:08:28, released 08:08:57 exit 0; `pass proven`, attestation `0f2f352a…` on head `5608b82`.)
