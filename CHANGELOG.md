@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Lock ETHOS `0.3.0-beta.2` instead of `0.3.0-beta.1` and rebind the hook runtime to it. No requirement of a
+  specification changes (`skip_specs`).
 - State in the README that the `mise` tasks run the suite in the locked uv environment, so the token check always
   runs there, and the bare `python3.14 -I` command skips it without `tiktoken`.
 - Run the `mise` `check` and `test` tasks through `uv run --quiet --frozen python` so the delivery
