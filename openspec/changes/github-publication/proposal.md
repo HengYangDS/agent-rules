@@ -11,6 +11,9 @@ declaration of protected refs belongs to the same release binding.
 - Declare the `github` publication peer in `.ethos/release.toml`: provider `github`, role
   `private_distribution`, `git_remote = "github"`, capabilities `repository` and `publication`.
 - Declare `[protected_refs]` with branches `main` and `dev` and tags `v*`.
+- Add the MIT `LICENSE`, declare `license = "MIT"` in `pyproject.toml`, link the license from
+  `README.md`, and replace the README's "no remote" sentence with the private GitHub remote and
+  no-CI statement.
 - Record the change under `Unreleased` in `CHANGELOG.md`.
 
 **BREAKING**: none. No rule text, script, profile section or toolchain pin changes.

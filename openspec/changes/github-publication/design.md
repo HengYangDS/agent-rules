@@ -31,6 +31,12 @@ would describe a public repository. Capabilities are the required `repository` a
 protected branches (`main`, `dev`); the existing `v0.1.0-alpha.1` tag matches the declared `v*`
 tag pattern.
 
+### 3. MIT license grant
+
+Declaring a publication peer and holding a release tag triggers the ETHOS license grant: a
+tracked `LICENSE`, an SPDX declaration and a link from the README's public entry. The owner chose
+MIT; `pyproject.toml` declares `license = "MIT"` and `README.md` links `LICENSE`.
+
 ## Risks / Trade-offs
 
 - GitHub-side branch protection is a repository setting; on a private repository under a plan

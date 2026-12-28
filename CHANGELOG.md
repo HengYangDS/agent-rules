@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Add the MIT `LICENSE` and declare it in `pyproject.toml` and the README, as the ETHOS license
+  grant requires once a publication peer and a release tag exist; name the GitHub remote in the
+  README.
 - Declare the `github` publication peer and the protected refs (`main`, `dev`, `v*`) in
   `.ethos/release.toml`, so ETHOS admits publishing to the private GitHub repository.
 - Declare the `accepted_ff` release mirror in `.ethos/release.toml`, so `main` mirrors `dev`
