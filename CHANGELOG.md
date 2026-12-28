@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Declare the GitHub peer as `public_distribution` and name the repository as public in the
+  README, matching the repository's public visibility.
 - Lock ETHOS `0.3.0-beta.3` instead of `0.3.0-beta.2` and rebind the hook runtime to it. No
   specification requirement changes (`skip_specs`).
 - Add the MIT `LICENSE` and declare it in `pyproject.toml` and the README, as the ETHOS license

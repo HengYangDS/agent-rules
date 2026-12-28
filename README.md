@@ -44,7 +44,7 @@ the dev group. The delivery suite measures the `--plain` body against Codex's `a
 `o200k_base` tokens; the mise tasks always run that check, and the bare command skips it when `tiktoken` is not
 installed.
 
-This repository is private on GitHub at `HengYangDS/agent-rules` and has no CI pipeline, so the ETHOS
+This repository is public on GitHub at `HengYangDS/agent-rules` and has no CI pipeline, so the ETHOS
 paradigm's pipeline proof gap is accepted for that reason.
 
 ## License

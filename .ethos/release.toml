@@ -5,7 +5,7 @@ tags = ["v*"]
 [[publication.peers]]
 id = "github"
 provider = "github"
-role = "private_distribution"
+role = "public_distribution"
 git_remote = "github"
 capabilities = ["repository", "publication"]
 
