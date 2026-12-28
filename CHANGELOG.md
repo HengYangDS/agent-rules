@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Lock ETHOS `0.3.0-beta.3` instead of `0.3.0-beta.2` and rebind the hook runtime to it. No
+  specification requirement changes (`skip_specs`).
 - Add the MIT `LICENSE` and declare it in `pyproject.toml` and the README, as the ETHOS license
   grant requires once a publication peer and a release tag exist; name the GitHub remote in the
   README.
