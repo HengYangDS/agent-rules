@@ -1,2 +1,13 @@
+[protected_refs]
+branches = ["main", "dev"]
+tags = ["v*"]
+
+[[publication.peers]]
+id = "github"
+provider = "github"
+role = "private_distribution"
+git_remote = "github"
+capabilities = ["repository", "publication"]
+
 [release]
 mirror = "accepted_ff"

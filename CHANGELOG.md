@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Declare the `github` publication peer and the protected refs (`main`, `dev`, `v*`) in
+  `.ethos/release.toml`, so ETHOS admits publishing to the private GitHub repository.
 - Declare the `accepted_ff` release mirror in `.ethos/release.toml`, so `main` mirrors `dev`
   and accepted closeout creates the missing `main` branch.
 - Lock ETHOS `0.3.0-beta.2` instead of `0.3.0-beta.1` and rebind the hook runtime to it. No requirement of a
