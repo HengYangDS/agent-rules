@@ -10,6 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
   declare the `github` peer's `ci_cd` capability and `ci_surface`, and state the CI in the
   README; the paradigm's pipeline proof gap closes.
 
+### Fixed
+
+- Warm the locked uv cache in `.github/workflows/ci.yml` before the proof step, so the
+  `behavior` gate's offline `uv sync` finds the locked wheels on a fresh GitHub runner.
+
 ## [0.1.0-alpha.2] - 2026-12-29
 
 ### Changed
