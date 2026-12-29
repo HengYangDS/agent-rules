@@ -42,14 +42,18 @@ resolves only on a macOS arm64 runner. GitHub's `macos-latest` is that platform.
 
 ### 3. Peer `ci_cd` and `ci_surface`
 
-The peer declares `ci_cd` and `ci_surface = ".github/workflows/ci.yml"`. ETHOS then reports
-hosted runs in `ethos land` previews and `ethos publish --observe-hosted`; the
-`public_distribution` role is not a release publication role, so hosted runs do not gate
-publication.
+The peer declares `ci_cd` and `ci_surface = ".github/workflows/ci.yml"`. ETHOS then reads
+hosted runs of the head through `gh` in `ethos land` previews and `ethos publish
+--observe-hosted`. The repository declares no `[release.rehearsal]`, so the observation is
+reported as data and refuses nothing; an unavailable or unauthenticated `gh` reports
+`hosted_run_unknown` as data.
 
 ## Risks / Trade-offs
 
 - The workflow's first run on GitHub has not been observed; the local proof proves the tracked
   files, not the hosted runner. The owner checks the first run's conclusion on GitHub.
-- A hosted runner runs at GitHub's speed and quota; the full proof is the same command the
-  local proof runs.
+- The workflow step passes `--host`, so it runs the selected gates on the runner without proof
+  authority (`proof_attestation_issued: false`); the local `ethos prove --execute --full` issues
+  the Attestation. A green CI run is gate evidence, not a repository proof.
+- A hosted runner runs at GitHub's speed and quota, and a gate that takes over 20 minutes ends
+  the job.
