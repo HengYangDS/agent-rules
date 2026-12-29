@@ -1,6 +1,6 @@
 [project]
 name = "agent-rules"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.2"
 description = "Shared agent rules for this workstation and their delivery to Claude Code, Codex and Hermes."
 license = "MIT"
 requires-python = ">=3.14,<3.15"

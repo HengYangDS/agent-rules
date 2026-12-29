@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-29
+
 ### Changed
 
 - Declare the GitHub peer as `public_distribution` and name the repository as public in the
