@@ -7,7 +7,8 @@ id = "github"
 provider = "github"
 role = "public_distribution"
 git_remote = "github"
-capabilities = ["repository", "publication"]
+capabilities = ["repository", "publication", "ci_cd"]
+ci_surface = ".github/workflows/ci.yml"
 
 [release]
 mirror = "accepted_ff"

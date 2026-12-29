@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ## [Unreleased]
 
+### Added
+
+- Run ETHOS's full proof on GitHub Actions in `.github/workflows/ci.yml` on `macos-latest`,
+  declare the `github` peer's `ci_cd` capability and `ci_surface`, and state the CI in the
+  README; the paradigm's pipeline proof gap closes.
+
 ## [0.1.0-alpha.2] - 2026-12-29
 
 ### Changed
