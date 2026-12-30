@@ -10,6 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
   declare the `github` peer's `ci_cd` capability and `ci_surface`, and state the CI in the
   README; the paradigm's pipeline proof gap closes.
 
+### Changed
+
+- Refresh `uv.lock` to the latest admitted releases: coverage 7.18.0 to 7.18.1 and regex
+  2026.12.23 to 2026.12.31.
+
 ### Fixed
 
 - Warm the locked uv cache in `.github/workflows/ci.yml` before the proof step, so the
