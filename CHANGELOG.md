@@ -16,7 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
   specification requirement changes (`skip_specs`).
 - Refresh `uv.lock` to the latest admitted releases: coverage 7.18.0 to 7.18.1 and regex
   2026.12.23 to 2026.12.31.
-- Pin the CI's mise CLI to `2027.1.0` in `.github/workflows/ci.yml` (latest stable mise).
+- Pin the CI's mise CLI to `2027.1.1` in `.github/workflows/ci.yml` (latest stable mise).
 
 ### Fixed
 
