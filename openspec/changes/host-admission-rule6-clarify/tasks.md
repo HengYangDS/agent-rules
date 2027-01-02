@@ -2,8 +2,8 @@
 
 ## 1. The text
 
-- [ ] 1.1 Rewrite the last sentence of rule 6 in `rules/AGENTS.md`.
-- [ ] 1.2 Run `mise run check`; format check and unit suite pass.
+- [x] 1.1 Rewrite the last sentence of rule 6 in `rules/AGENTS.md` and move the review-date sentence to 2027-01-02 / 2027-01-16.
+- [x] 1.2 Run `mise run check`; format check and unit suite pass.
 
 ## 2. Acceptance
 

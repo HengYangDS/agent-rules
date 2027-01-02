@@ -15,6 +15,8 @@ at push return while the GitLab pipeline's guest job ran with no ticket: tickets
 - The last sentence of rule 6 names GitHub for the push-return release, and states that a push to
   GitLab whose pipeline runs guest jobs keeps its ticket until the pipeline's last guest job has
   ended.
+- The closing sentence records the 2027-01-02 review of all ten rules and sets the next review on
+  2027-01-16, fourteen days on.
 
 ## Capabilities
 

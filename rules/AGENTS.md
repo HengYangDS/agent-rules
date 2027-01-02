@@ -611,7 +611,7 @@ the battery; on battery power it does not start heavy or guest work.
 
 The keeper changes a rule here first, then tells every session that the session list shows in the same hour,
 and the record keeps the reason. Rules 2, 3, 6 and 7 were reviewed on 2026-11-21; all ten were reviewed on
-2026-12-19; the next review of all ten is on 2027-01-02.
+2027-01-02; the next review of all ten is on 2027-01-16.
 
 ## Semble scope
 

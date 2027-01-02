@@ -18,6 +18,8 @@ guest jobs are covered by a ticket until the last one ends.
   released when the push returns; the hosted run's result is read outside any ticket. A push to
   GitLab whose pipeline runs jobs on this host's guests keeps its ticket until the pipeline's last
   guest job has ended."
+- The review-date sentence moves to reviewed 2027-01-02, next 2027-01-16, keeping the fourteen-day
+  interval the 2026-12-19 ruling set.
 - The wording follows the 2026-12-19 ruling's intent (the push-return release is for a hosted
   GitHub run) and the rule's existing first sentence.
 
