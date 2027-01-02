@@ -551,8 +551,9 @@ the battery; on battery power it does not start heavy or guest work.
    creation time where a commit has more than one. Never for a hosted GitHub run or for reading a result. A
    retry of a guest job holds its own ticket until the job ends. When no pipeline has been created ten minutes
    after the push, the ticket is released at once and the session reports it to the keeper; a pipeline that
-   appears later needs a ticket of its own. A ticket for a push to a hosted forge is released when the push
-   returns; the hosted run's result is read outside any ticket.
+   appears later needs a ticket of its own. A ticket for a push to GitHub is released when the push returns;
+   the hosted run's result is read outside any ticket. A push to GitLab whose pipeline runs jobs on this
+   host's guests keeps its ticket until the pipeline's last guest job has ended.
 7. **Consecutive heavy commands of one build or one release step may share a ticket** when every command in
    it is heavy by rule 2 or a step of seconds that the next of them needs, the ticket waits for nothing but its
    own commands and their guest jobs (no person, no lock, no other session's work), and the sum of their last
