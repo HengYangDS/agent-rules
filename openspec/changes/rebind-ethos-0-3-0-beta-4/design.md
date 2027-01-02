@@ -25,8 +25,8 @@ native `mise lock` regenerates.
 
 ### 2. The runtime rebinds through the product's activation route
 
-`ethos hook install --runtime <0.3.0-beta.4 runtime path>` selects the 0.3.0-beta.4 runtime and
-records the rollback digest.
+`ethos hook install --runtime <0.3.0-beta.4 runtime path> --reason …` selects the 0.3.0-beta.4
+runtime and records the rollback digest.
 
 ## Risks / Trade-offs
 
