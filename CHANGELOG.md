@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 
 ### Changed
 
+- Lock ETHOS `0.3.0-beta.4` instead of `0.3.0-beta.3` and rebind the hook runtime to it. No
+  specification requirement changes (`skip_specs`).
 - Refresh `uv.lock` to the latest admitted releases: coverage 7.18.0 to 7.18.1 and regex
   2026.12.23 to 2026.12.31.
 - Pin the CI's mise CLI to `2027.1.0` in `.github/workflows/ci.yml` (latest stable mise).
